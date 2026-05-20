@@ -384,6 +384,69 @@ p {
   transform: translateY(0);
 }
 
+.tooltip {
+  position: relative;
+  cursor: help;
+  border-bottom: 1px dotted var(--accent);
+}
+
+.tooltip::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  padding: 14px 20px;
+  min-width: 240px;
+  max-width: 320px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--text);
+  background: linear-gradient(145deg, rgba(16, 21, 37, 0.98), rgba(8, 10, 18, 0.96));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(167, 243, 208, 0.1);
+  backdrop-filter: blur(24px);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease, transform 300ms ease;
+  z-index: 100;
+}
+
+.tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: rgba(16, 21, 37, 0.98);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  z-index: 100;
+}
+
+.tooltip:hover::before,
+.tooltip:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.tooltip-accent::before {
+  background: linear-gradient(145deg, rgba(167, 243, 208, 0.18), rgba(94, 234, 212, 0.12));
+  border-color: var(--accent);
+  color: var(--text);
+  font-style: italic;
+}
+
+.tooltip-accent::after {
+  border-top-color: rgba(167, 243, 208, 0.18);
+}
+
 @media (max-width: 900px) {
   .site-shell {
     width: min(100% - 28px, 720px);

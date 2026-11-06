@@ -290,11 +290,20 @@ p {
 }
 
 .quick-stats div,
-.values-list div {
+.values-list div,
+.currently-list li {
   padding: 18px;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.055);
+}
+
+.currently-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .quick-stats strong {
